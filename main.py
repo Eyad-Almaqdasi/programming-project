@@ -138,3 +138,40 @@ def delete_expense():
         print("Expense deleted.")
     else:
         print("Deletion cancelled.")
+
+
+def main():
+    """Run the menu until the user chooses to exit."""
+    while True:
+        print("\nPersonal Expense Tracker")
+        print("1. Add expense      2. View all")
+        print("3. Search           4. Filter by category")
+        print("5. Update           6. Delete")
+        print("7. Summary          8. Last three expenses")
+        print("0. Exit")
+        choice = input("Choose an option: ").strip()
+        if choice == "1":
+            add_expense()
+        elif choice == "2":
+            show_expenses(expenses)
+        elif choice == "3":
+            search_expenses()
+        elif choice == "4":
+            show_category()
+        elif choice == "5":
+            update_expense()
+        elif choice == "6":
+            delete_expense()
+        elif choice == "7":
+            show_summary()
+        elif choice == "8":
+            show_expenses(expenses[-3:])  # Keep the original list intact.
+        elif choice == "0":
+            print("Goodbye!")
+            break
+        else:
+            print("Choose an option from 0 to 8.")
+
+
+if __name__ == "__main__":
+    main()
