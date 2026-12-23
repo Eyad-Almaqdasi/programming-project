@@ -75,3 +75,18 @@ def show_category():
         item for item in expenses if item["category"] == category
     ]
     show_expenses(category_expenses)
+
+
+def expense_summary():
+    """Return a tuple containing total spending and the largest amount."""
+    amounts = [item["amount"] for item in expenses]
+    total = sum(amounts, Decimal("0"))
+    highest = max(amounts, default=Decimal("0"))
+    return total, highest
+
+
+def show_summary():
+    """Print the two amounts returned by expense_summary."""
+    total, highest = expense_summary()
+    print(f"Total: {total:.3f} OMR")
+    print(f"Highest expense: {highest:.3f} OMR")
