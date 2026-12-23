@@ -41,3 +41,37 @@ def add_expense():
     }
     expenses.append(expense)
     print("Expense added successfully!")
+
+
+def show_expenses(records):
+    """Display a numbered list of matching expenses."""
+    if not records:
+        print("No expenses found.")
+        return
+    for number, item in enumerate(records, start=1):
+        print(f"{number}. {item['description']} | {item['category']} | "
+              f"{item['amount']:.3f} OMR")
+
+
+def search_expenses():
+    """Find descriptions containing the search text in any letter case."""
+    keyword = read_text("Search description: ").lower()
+    matches = []
+    for item in expenses:
+        if keyword in item["description"].lower():
+            matches.append(item)
+    show_expenses(matches)
+
+
+def show_category():
+    """List unique categories and show expenses in the selected one."""
+    categories = {item["category"] for item in expenses}
+    if not categories:
+        print("No expenses found.")
+        return
+    print("Categories:", ", ".join(sorted(categories)))
+    category = read_text("Choose a category: ").lower()
+    category_expenses = [
+        item for item in expenses if item["category"] == category
+    ]
+    show_expenses(category_expenses)
