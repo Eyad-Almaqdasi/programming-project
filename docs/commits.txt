@@ -1,0 +1,9 @@
+* 9e8125b (HEAD -> main) Add Jupyter walkthrough and automated menu tests
+* 778bec4 Connect menu options and show the three most recent entries
+* e48c3a1 Allow field updates and confirmed deletion by record number
+*   212a117 Merge spending summary into main
+|\  
+| * 5ddf43b (expense-summary) Calculate total and highest expense including the empty case
+|/  
+* 7fb7704 List expenses and filter by description or category
+* be5202e Validate input and store expenses as dictionaries

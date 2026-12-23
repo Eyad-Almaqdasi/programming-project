@@ -1,0 +1,2 @@
+  expense-summary 5ddf43b Calculate total and highest expense including the empty case
+* main            9e8125b Add Jupyter walkthrough and automated menu tests
