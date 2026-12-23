@@ -90,3 +90,51 @@ def show_summary():
     total, highest = expense_summary()
     print(f"Total: {total:.3f} OMR")
     print(f"Highest expense: {highest:.3f} OMR")
+
+
+def select_index():
+    """Return a valid list index or None if selection is cancelled."""
+    show_expenses(expenses)
+    if not expenses:
+        return None
+    while True:
+        try:
+            number = int(input("Expense number (0 to cancel): "))
+            if number == 0:
+                return None
+            if 1 <= number <= len(expenses):
+                return number - 1  # List indexes start at zero.
+        except ValueError:
+            pass
+        print("Choose a number from the list.")
+
+
+def update_expense():
+    """Replace one field of a selected expense."""
+    index = select_index()
+    if index is None:
+        return
+    item = expenses[index]
+    field = input("Change 1. Description  2. Amount  3. Category: ").strip()
+    if field == "1":
+        item["description"] = read_text("New description: ")
+    elif field == "2":
+        item["amount"] = read_amount()
+    elif field == "3":
+        item["category"] = read_text("New category: ").lower()
+    else:
+        print("No changes made.")
+        return
+    print("Expense updated.")
+
+
+def delete_expense():
+    """Remove the chosen record only after confirmation."""
+    index = select_index()
+    if index is None:
+        return
+    if input("Delete this expense? (y/n): ").strip().lower() == "y":
+        expenses.pop(index)
+        print("Expense deleted.")
+    else:
+        print("Deletion cancelled.")
