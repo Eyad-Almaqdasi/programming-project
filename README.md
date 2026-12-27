@@ -31,3 +31,6 @@ The local development history records the merge of expense-summary into main. Se
 ### Git screenshots
 
 Add screenshots of your own Git history and branches here before submission. Use `git log --graph --oneline --decorate --all` and `git branch -v --merged main`.
+
+## Git history screenshot
+![Git commit history and merged branches](git-history.png)
