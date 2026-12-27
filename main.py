@@ -1,7 +1,5 @@
 """Track personal expenses in Omani rials during one session."""
 
-from decimal import Decimal, InvalidOperation
-
 expenses = []
 
 
@@ -15,17 +13,17 @@ def read_text(prompt):
 
 
 def read_amount():
-    """Read a positive amount in rials with up to three decimal places."""
+    """Read a positive expense amount."""
     while True:
         text = input("Enter expense amount: ").strip()
-        try:
-            amount = Decimal(text)
-            if amount.is_finite() and 0 < amount < 10**12:
-                if amount == amount.quantize(Decimal("0.001")):
+        # A valid amount contains digits and at most one decimal point.
+        if text.replace(".", "", 1).isdigit():
+            parts = text.split(".")
+            if len(parts) == 1 or len(parts[1]) <= 3:
+                amount = float(text)
+                if amount > 0:
                     return amount
-        except InvalidOperation:
-            pass
-        print("Enter a positive amount below 1 trillion, e.g. 2.500.")
+        print("Please enter a positive number.")
 
 
 def add_expense():
@@ -48,8 +46,9 @@ def show_expenses(records):
     if not records:
         print("No expenses found.")
         return
-    for number, item in enumerate(records, start=1):
-        print(f"{number}. {item['description']} | {item['category']} | "
+    for index in range(len(records)):
+        item = records[index]
+        print(f"{index + 1}. {item['description']} | {item['category']} | "
               f"{item['amount']:.3f} OMR")
 
 
@@ -65,24 +64,31 @@ def search_expenses():
 
 def show_category():
     """List unique categories and show expenses in the selected one."""
-    categories = {item["category"] for item in expenses}
+    categories = set()
+    for item in expenses:
+        categories.add(item["category"])
     if not categories:
         print("No expenses found.")
         return
-    print("Categories:", ", ".join(sorted(categories)))
+    print("Categories:", ", ".join(categories))
     category = read_text("Choose a category: ").lower()
-    category_expenses = [
-        item for item in expenses if item["category"] == category
-    ]
+    category_expenses = []
+    for item in expenses:
+        if item["category"] == category:
+            category_expenses.append(item)
     show_expenses(category_expenses)
 
 
 def expense_summary():
     """Return a tuple containing total spending and the largest amount."""
-    amounts = [item["amount"] for item in expenses]
-    total = sum(amounts, Decimal("0"))
-    highest = max(amounts, default=Decimal("0"))
-    return total, highest
+    total = 0
+    highest = 0
+    for item in expenses:
+        amount = item["amount"]
+        total = total + amount
+        if amount > highest:
+            highest = amount
+    return round(total, 3), highest
 
 
 def show_summary():
@@ -98,14 +104,13 @@ def select_index():
     if not expenses:
         return None
     while True:
-        try:
-            number = int(input("Expense number (0 to cancel): "))
+        number = input("Expense number (0 to cancel): ").strip()
+        if number.isdigit():
+            number = int(number)
             if number == 0:
                 return None
             if 1 <= number <= len(expenses):
                 return number - 1  # List indexes start at zero.
-        except ValueError:
-            pass
         print("Choose a number from the list.")
 
 

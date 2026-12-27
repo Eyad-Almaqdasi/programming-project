@@ -4,7 +4,7 @@ This Python menu tracks spending in Omani rials for one session. Exiting the scr
 
 ## Run
 
-With Python 3.9 or newer, open a terminal in this folder and run `python main.py`. No extra packages are required. Alternatively, open the notebook in Jupyter and run the cells in order. The first code cell clears the list. To test the script, run `python -m unittest -v`.
+With Python 3.9 or newer, open a terminal in this folder and run `python main.py`. No extra packages are required. Alternatively, open the notebook in Jupyter and run the cells in order. The first code cell clears the list. Use the sample inputs below to test the script.
 
 1. Choose 1 and enter lunch, 2.5, food. Repeat for bus, 1, transport.
 2. Choose 2 to list both entries. Try 3 with LUN or 4 with Food.
@@ -22,12 +22,12 @@ With Python 3.9 or newer, open a terminal in this folder and run `python main.py
 | Strings | strip removes outer whitespace, lower normalizes case, in finds partial matches and join formats categories. |
 | Tuple | expense_summary returns total and highest together. |
 
-The menu displays numbers starting at 1. Editing and deleting display the full list again and subtract 1 to obtain the index. The slice `expenses[-3:]` leaves the full list unchanged. Decimal keeps monetary calculations in base ten.
+The menu displays numbers starting at 1. Editing and deleting display the full list again and subtract 1 to obtain the index. The slice `expenses[-3:]` leaves the full list unchanged. The amount uses float; totals are rounded to three decimal places.
 
 ## Version history
 
-The local development history records the merge of expense-summary into main. See the [commit log](docs/commits.txt) and [merged branches](docs/branches.txt) captured before this README commit. These commits were generated with Codex assistance. Document your own contributions separately.
+The local development history records the merge of expense-summary into main. See the [commit log](docs/commits.txt) and [merged branches](docs/branches.txt) captured before this README commit. The initial commits and the simplified practice revision were prepared with Codex assistance. Review, test and document your own contributions separately. Do not submit this practice draft unchanged.
 
-### Team screenshots
+### Git screenshots
 
 Add screenshots of your own Git history and branches here before submission. Use `git log --graph --oneline --decorate --all` and `git branch -v --merged main`.
